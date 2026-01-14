@@ -2,6 +2,8 @@ import entities.Customer;
 import entities.Order;
 import entities.Product;
 
+import java.time.LocalDate;
+import java.util.Date;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,12 +25,26 @@ public class Main {
         Customer customer3 = Customer(3, "Marco Verdi", 3);
 
         customerList.add(customer1);
-        customerList.add(customer2);
-        customerList.add(customer3);
+        customerList.add(customer2);customerList.add(customer3);
+
+        //LISTA ORDINI
+        List<Order> orderList = new ArrayList<>();
+        orderList.add(new Order(1l, "delivered", LocalDate.now(), LocalDate.now().plusDays(5),));
 
         //FILTRI DELLE LISTE
-        List<Order> orderList = new ArrayList<>();
-        
+        ////ES1
+        List<Product> maxBookPrice = productList.stream()
+                .filter(p -> p.getCategory().equals("Book"))
+                .filter(p -> p.getPrice() >= 100)
+                .toList();
+
+        ////ES2
+        List<Product> babyProducts = productList.stream()
+                .filter()
+
+
+
+
     }
 
 }
