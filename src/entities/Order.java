@@ -68,4 +68,9 @@ public class Order {
     public void setCustomer(Customer customer) {
         this.customer = customer;
     }
+
+    @Override
+    public String toString() {
+        return "\n{id= " + id + " status= " + getStatus() + " orderDate= " + getOrderDate() + " deliveryDate= " + getDeliveryDate() + " products= " + getProducts() + " customer= " + getCustomer() + "}";
+    }
 }

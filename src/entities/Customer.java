@@ -34,4 +34,9 @@ public class Customer {
     public void setTier(int tier) {
         this.tier = tier;
     }
+
+    @Override
+    public String toString() {
+        return "\n{id = " + getId() + ", name = " + getName() + ", tier = " + getTier() + "}";
+    }
 }

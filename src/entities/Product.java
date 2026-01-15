@@ -6,10 +6,10 @@ public class Product {
     private String category;
     private double price;
 
-    Product(long id, String name, String category, double price) {
+    public Product(long id, String name, String category, double price) {
         this.id = id;
         this.name = name;
-        this.category = name;
+        this.category = category;
         this.price = price;
     }
 
@@ -43,5 +43,10 @@ public class Product {
 
     public void setPrice(double price) {
         this.price = price;
+    }
+
+    @Override
+    public String toString() {
+        return "\n{id = " + getId() + ", name = " + getName() + ", category = " + getCategory() + ", price = " + getPrice() + "}";
     }
 }

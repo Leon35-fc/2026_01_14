@@ -3,8 +3,8 @@ import entities.Order;
 import entities.Product;
 
 import java.time.LocalDate;
-import java.util.Date;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Main {
@@ -20,29 +20,31 @@ public class Main {
 
         //LISTA DI CLIENTI
         List<Customer> customerList = new ArrayList<>();
-        Customer customer1 = Customer(1, "Luca Rossi", 2);
-        Customer customer2 = Customer(2, "Giulia Bianchi", 1);
-        Customer customer3 = Customer(3, "Marco Verdi", 3);
+        Customer customer1 = new Customer(1, "Luca Rossi", 2);
+        Customer customer2 = new Customer(2, "Giulia Bianchi", 1);
+        Customer customer3 = new Customer(3, "Marco Verdi", 3);
 
         customerList.add(customer1);
-        customerList.add(customer2);customerList.add(customer3);
+        customerList.add(customer2);
+        customerList.add(customer3);
 
         //LISTA ORDINI
         List<Order> orderList = new ArrayList<>();
-        orderList.add(new Order(1l, "delivered", LocalDate.now(), LocalDate.now().plusDays(5),));
+
+        orderList.add(new Order(1, "delivered", LocalDate.now(), LocalDate.now().plusDays(5), Collections.singletonList(productList.get(3)), customerList.get(2)));
 
         //FILTRI DELLE LISTE
         ////ES1
         List<Product> maxBookPrice = productList.stream()
-                .filter(p -> p.getCategory().equals("Book"))
-                .filter(p -> p.getPrice() >= 100)
-                .toList();
+                .filter(p -> p.getCategory().
+                        equals("Book") && p.getPrice() >= 100).toList();
 
         ////ES2
         List<Product> babyProducts = productList.stream()
-                .filter()
+                .filter(p -> p.getCategory().equals("Baby"))
+                .toList();
 
-
+        System.out.println(maxBookPrice);
 
 
     }
